@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentacion de Hector</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    :root {
+      --neon-cyan: #00f3ff;
+      --neon-pink: #ff0055;
+      --bg-black: #08080c;
+      --panel-bg: rgba(16, 16, 20, 0.9);
+      --text-main: #d1f7ff;
+      --font-mono: 'Courier New', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-black);
+      background-image: 
+        radial-gradient(circle at 50% 50%, #1a1a2e 0%, #08080c 100%),
+        linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+      color: var(--text-main);
+      font-family: 'Segoe UI', sans-serif;
+      line-height: 1.6;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: repeating-linear-gradient(0deg, rgba(0,0,0,0.15), rgba(0,0,0,0.15) 1px, transparent 1px, transparent 2px);
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 8, 12, 0.95);
+      border-bottom: 2px solid var(--neon-cyan);
+      padding: 15px 0;
+      text-align: center;
+    }
+
+    nav a {
+      color: var(--neon-cyan);
+      text-decoration: none;
+      margin: 0 15px;
+      font-family: var(--font-mono);
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+    }
+
+    header { padding: 100px 20px 40px; text-align: center; }
+    header h1 { font-size: clamp(2.5rem, 6vw, 4rem); font-family: var(--font-mono); text-shadow: 0 0 15px var(--neon-cyan); margin: 10px 0; }
+    
+    .glitch-text { color: var(--neon-pink); font-family: var(--font-mono); font-weight: bold; text-transform: uppercase; letter-spacing: 3px; }
+
+    section {
+      max-width: 850px;
+      margin: 30px auto;
+      padding: 40px;
+      background: var(--panel-bg);
+      border: 1px solid rgba(0, 243, 255, 0.2);
+      clip-path: polygon(0 0, 96% 0, 100% 4%, 100% 100%, 4% 100%, 0 96%);
+    }
+
+    h2 { color: var(--neon-cyan); font-family: var(--font-mono); margin-bottom: 30px; display: flex; align-items: center; justify-content: center; gap: 15px; }
+    h2::before, h2::after { content: ""; height: 2px; width: 50px; background: linear-gradient(90deg, transparent, var(--neon-cyan)); }
+    h2::after { background: linear-gradient(270deg, transparent, var(--neon-cyan)); }
+
+    .data-table { width: 100%; max-width: 500px; margin: 0 auto; font-family: var(--font-mono); text-align: left; }
+    .data-table td { padding: 12px; border-bottom: 1px solid rgba(0, 243, 255, 0.1); }
+    .label { color: var(--neon-pink); font-weight: bold; width: 40%; }
+
+    /* Estilo para los círculos de colores favoritos */
+    .color-circle {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      margin-right: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      vertical-align: middle;
+    }
+    .color-red { background-color: #ff0000; box-shadow: 0 0 10px #ff0000; }
+    .color-black { background-color: #000000; box-shadow: 0 0 10px #ffffff44; border: 1px solid var(--neon-cyan); }
+
+    .carousel { border: 2px solid var(--neon-cyan); border-radius: 10px; overflow: hidden; margin-top: 20px; }
+    .carousel-caption { background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); width: 100%; left: 0; bottom: 0; padding: 10px; }
+
+    .btn-neon {
+      display: inline-block;
+      padding: 10px 20px;
+      border: 2px solid var(--neon-cyan);
+      color: var(--neon-cyan);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-weight: bold;
+      transition: 0.3s;
+      background: transparent;
+      cursor: pointer;
+    }
+    .btn-neon:hover { background: var(--neon-cyan); color: #000; box-shadow: 0 0 20px var(--neon-cyan); }
+
+    .lyrics-box {
+      height: 200px; 
+      overflow-y: auto; 
+      background: rgba(0, 243, 255, 0.05); 
+      border: 1px solid var(--neon-cyan); 
+      padding: 15px; 
+      font-family: var(--font-mono); 
+      font-size: 0.8rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--neon-pink) transparent;
+      text-align: left;
+    }
+    .lyrics-box::-webkit-scrollbar { width: 5px; }
+    .lyrics-box::-webkit-scrollbar-thumb { background: var(--neon-pink); }
+
+    footer { text-align: center; padding: 40px; font-family: var(--font-mono); opacity: 0.6; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#inicio">// DATOS</a>
+    <a href="#mision">// MISIÓN</a>
+    <a href="#juego">// HOBBIES</a>
+    <a href="#musica">// MÚSICA</a>
+    <a href="#redes">// REDES</a>
+  </nav>
+
+  <header>
+    <p class="glitch-text">Ingeniería de Sistemas</p>
+    <h1>Hector Paredes</h1>
+    <p style="color: var(--neon-cyan); font-family: var(--font-mono);">Bolivia</p>
+  </header>
+
+  <section id="inicio">
+    <div class="text-center">
+      <h2>📋 DATOS_PERSONALES</h2>  
+      <table class="data-table">
+        <tr><td class="label">NOMBRE:</td><td>Hector Alejandro Paredes Ramos</td></tr>
+        <tr><td class="label">EDAD:</td><td>23 años</td></tr>
+        <tr><td class="label">CIUDAD:</td><td>La Paz - Bolivia</td></tr>
+        <tr><td class="label">DOMICILIO:</td><td>Munich</td></tr>
+        <tr>
+          <td class="label">COLORES FAVORITOS:</td>
+          <td>
+            <span class="color-circle color-red"></span> Rojo
+            <span class="color-circle color-black" style="margin-left: 15px;"></span> Negro
+          </td>
+        </tr>
+      </table>
+      <div style="margin-top:30px; max-width: 600px; margin-left: auto; margin-right: auto;">
+        <p style="border-left: 2px solid var(--neon-cyan); border-right: 2px solid var(--neon-cyan); padding: 0 15px; font-size: 0.95rem;">
+          ¡Qué onda! Soy Hector, un apasionado de la tecnología en constante "update". Como estudiante de Ingeniería de Sistemas, me muevo entre líneas de código y despliegues web, pero siempre con la mejor energía. Me considero un perfil 100% sociable, de los que creen que el networking es tan importante como un buen algoritmo. Cuando no estoy optimizando alguna base de datos o craneando un nuevo proyecto, me vas a encontrar compartiendo con amigos, escuchando unos buenos beats o dominando la cancha en el fútbol. ¡Siempre listo para nuevos retos y para conectar con gente que vibre en la misma frecuencia tecnológica!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="mision">
+    <h2 class="text-center">🚀 MISIÓN_Y_VISIÓN</h2>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <h3 class="glitch-text" style="font-size: 1.2rem; text-align: center;">🚀 Misión</h3>
+        <p class="text-center">"Hackear el presente para construir un futuro más eficiente. Mi propósito es diseñar y desarrollar ecosistemas digitales que no solo funcionen a la perfección, sino que transformen la experiencia del usuario, aplicando soluciones inteligentes ante los problemas más complejos de la sociedad actual."</p>
+      </div>
+      <div class="col-md-6">
+        <h3 style="color: var(--neon-cyan); font-family: var(--font-mono); font-size: 1.2rem; text-align: center;">🌟 Visión</h3>
+        <p class="text-center">"Convertirme en un referente del liderazgo tecnológico, encabezando proyectos disruptivos que marquen la pauta en la industria del software. Aspiro a ser un puente entre la innovación técnica y las necesidades humanas, dejando una huella digital positiva en el desarrollo tecnológico de mi país y del mundo."</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="juego">
+    <h2 class="text-center">⚽ HOBBIES</h2>
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <h3 style="font-size: 1.2rem; color: var(--neon-pink); text-align: center; margin-bottom: 15px;">🏆 ACTIVIDADES</h3>
+        <ul style="list-style: none; padding: 0; font-family: var(--font-mono); text-align: center;">
+          <li class="mb-2"><i class="fas fa-code" style="color: var(--neon-cyan);"></i> Desarrollo Web</li>
+          <li class="mb-2"><i class="fas fa-database" style="color: var(--neon-cyan);"></i> Bases de Datos</li>
+          <li class="mb-2"><i class="fas fa-gamepad" style="color: var(--neon-cyan);"></i> eFootball & L4D2</li>
+          <li class="mb-2"><i class="fas fa-users" style="color: var(--neon-cyan);"></i> Jugar Futbol</li>
+        </ul>
+      </div>
+      <div class="col-md-6">
+        <div id="gameCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="https://img.youtube.com/vi/7LH1IvXl6_8/maxresdefault.jpg" class="d-block w-100" style="height: 250px; object-fit: cover;" alt="eFootball">
+              <div class="carousel-caption"><p>eFootball</p></div>
+            </div>
+            <div class="carousel-item">
+              <img src="https://i.blogs.es/1c6ca2/130821-left4dead2/840_560.jpeg" class="d-block w-100" style="height: 250px; object-fit: cover;" alt="L4D2">
+              <div class="carousel-caption"><p>Left 4 Dead 2</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="musica">
+    <h2 class="text-center">🎵 CANCIONES FAVORITAS</h2>
+    
+    <div class="row align-items-center mb-5" style="border-bottom: 1px solid rgba(0, 243, 255, 0.1); padding-bottom: 30px;">
+      <div class="col-md-5 text-center mb-4 mb-md-0">
+        <h3 class="glitch-text" style="font-size: 1rem;">LA GERENCIA</h3>
+        <p style="font-size: 0.8rem; color: var(--neon-cyan);">Tito El Bambino x Arcángel x Wisin</p>
+        <a href="https://youtu.be/1Ew9QE8Ad5s?si=chfhiMsU1e6NOMdP" target="_blank" class="btn-neon">
+          <i class="fab fa-youtube"></i> REPRODUCIR VIDEO
+        </a>
+      </div>
+      <div class="col-md-7">
+        <div class="lyrics-box">
+          <h4 style="color: var(--neon-pink); font-size: 0.8rem; text-align: center;">📜 LETRA: LA GERENCIA</h4>
+          <p style="white-space: pre-line;">
+            Aquí no hay que demostrar nada
+            Esto se trata de respeto
+            La Gerencia
+            Salimo' de la calle y del ghetto, y el respeto lo implantamo'
+            En la disco están volando las paca'
+            Y al que no le guste, lo sacamo' (tú sabe')
+            No pueden, no pueden, con nosotros no
+            Porque en la disco están volando las paca'
+            Y al que no le guste, lo sacamo'
+            Dicen que, dicen que no ibamo' a llegar, ah (Tito "El Bambino")
+            Se quedan frío' cuando El Patrón exhala (pah)
+            Tenemo' plata, palabra' y to'as las bala' (pah)
+            Libra por libra y ninguno nos iguala
+            Salimo' a la calle y la presión se siente (ah)
+            Yo soy El Patrón, compararse, no pueden
+            Música del Parque que ahora suena mundialmente (ajá)
+            ¿Tú ere' loco o no entiende'?
+            Yo no tiro rede', te trabajo de frente (duro)
+            Aquí no peleamo', te borramo' los diente'
+            No metes feka ni tú, ni tu gente
+            Si tiran pa' acá, las bala' 'tán caliente'
+            Las bala' 'tán caliente'
+            (Las bala' 'tán caliente')
+            Las bala' 'tán caliente'
+            (La Sociedad del Dinero, ¿oíste?)
+            'Tamos subiendo de level, a mí el que me bendijo, no lo puedo ver
+            Tú escucha' un tiro, bro, y te va' a correr, brr, brr, brr, brr
+            Pa' acá no te pegue' a joder
+            Que los tiempo' le cambiaron a los que no tenían poder
+            Seguimo' powerful, ando con setenta y no soy Héctor
+            To'as las Glock con chipete pa' matar insecto'
+            No, yo no, yo no ronco 'e calle, lo demuestro
+            Sí, yo sí, yo sí que me monto y los secuestro
+            Yo no me caigo desde que me conecté
+            Antes yo quería las prenda', ahora yo brillo sin los baguette
+            Del cielo me caen las paca' y yo dizque buscando la fe
+            Yo estoy agarra'o de Cristo, ¿quién carajo' va a hacer qué?
+            Powerful, ando con setenta y no soy Héctor
+            To'as las Glock con chipete pa' matar insecto'
+            No, yo no, yo no ronco 'e calle, lo demuestro
+            Sí, yo sí, yo sí que me monto y los secuestro
+            Jumbo, ¿me copia'?
+            Son década' repartiendo el bacalao
+            Me monté en el Nova (yeah), Voy bajando pa' Carola (yeah)
+            Tito, que se aquieten, o los va a arropar la ola (eh)
+            De Carolina a San Juan, de Trujillo a Cayey
+            Si me hacen un fake, van a saber quiénes son los heavyweight (Doble)
+            Papi, no trate', que hay más plata, más peso
+            Un gallo casta'o, guerrero, sin retroceso (pah)
+            Papá W, si me activo, te enderezo
+            Mejor quédate quieto o te dejan impreso (ey)
+            Aquí to' el mundo está proba'o (ajá)
+            Nosotros siempre andamos en jet privado montao'
+            Por las costas de Mónaco con el Porsche esmanda'o
+            Siempre se ha queda'o el que conmigo se ha rifa'o
+            Y no me hablen de guerrilla, ni de que andan con la pandilla
+            Yo hago tre' movimiento' y le viramo' la tortilla
+            Lo que tú gana' en un año, vale mi gargantilla
+            Aunque aparente' que eres duro, sigues siendo una barquilla
+            Salimo' de la calle y del ghetto, y el respeto lo implantamo'
+            En la disco están volando las paca'
+            Y al que no le guste, lo sacamo' (tú sabe')
+            No pueden, no pueden, con nosotros no
+            Porque en la disco están volando las paca'
+            Y al que no le guste, lo sacamo'
+            Cuando yo llego se glitchean y las babie' les pichean
+            To'a esta combi es LV, hasta las gafa' me matchean
+            Sigo champion, José Juan Barea
+            Si no ere' de esta matrícula, te la vamo' a aplicar en dónde sea
+            La disco está prendía' y el VIP repleto
+            Las baby to'as son mía' y las prenda' de amuleto
+            Si nos faltas, te matamo', esto es respeto por respeto
+            Tanta plata que hice chavo' pa' los nieto' de mis nieto'
+            Me puedo retirar, vivo tranquilo
+            El mejor libra por libra una puñeta, el mejor kilo por kilo
+            Este flow está bellaco, no se vende ni se alquila
+            Esta gente andan en Retro, pero están haciendo fila
+            'Toy burlete, lero-lero, sin salir ya estoy primero
+            Esto es de Parque hasta Cataño, La Sociedad del Dinero
+            Vo'a viajar el mundo entero, y si algún día yo muero
+            Bye, se murió un guerrero, como Brayy en Barrio Obrero, yeah
+            Ey
+            Vamo' a darte una leve explicación del modus operandum que tenemo' nosotro'
+            Auh
+            Yo me muevo como un patrón (yeah)
+            No me cabe otra paca en los bolsillo' del mahón (no, no, no)
+            Tampoco munición en el clavo del Rubicon (wuh)
+            Yo tengo ticket, no me cabe más cruce' en el bulto Chrome
+            Oh, my God, a mí no me importa lo que aquel tuvo (no)
+            Cada año que pasa, más de precio subo (yes), ey
+            Yo tengo un amansabravo' pa' los rudo' (Prra)
+            Con la FMJ que traspasa los escudo' (auh)
+            Yo soy Arca, aunque no haga frío, de Prada es el beanie (beanie)
+            Se nota el peine largo que le puse a la mini (Mini)
+            Pa' prenderte en fuego como el sol de Phoenix (yeah)
+            Free La H, free Dobleta, free CHIMI (wuh), yeih
+            La leyenda entrando, damas y señore' (damas y señore')
+            Nunca he toca'o instrumento' y los palo' tienen tambore' (ru-tu-tu-tun)
+            Yo no corro por chisme', ni por rumore' (no)
+            En este nivel que estamo', no suben los ascensore' (yeah), shh
+            No suben ni los piloto' (-loto')
+            Y no busquen que su casa con boquetes se las decore (prr, wuh)
+            Cuando hablen de mí, que lo digan bien
+            Yo soy el mejor, yo no soy uno de los mejore' (Arca), prra
+            Okey
+            W, Wisin
+            Hanzel La H
+            Esta es La Gente del Patrón
+            Fronti (La Sociedad del Dinero, ¿oíste?)
+            Y, de patrón a patrón
+            Esto viene siendo una conversación de patrones, prra
+            La Sociedad del Dinero
+            Hanzel La H "El de los Ojos Blancos"
+            Jumbo "El Que Produce Solo"
+            Mera, dime, Mueka
+            Hyde "El Químico", directamente desde La Base, auh
+            Prra
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row align-items-center">
+      <div class="col-md-5 text-center mb-4 mb-md-0">
+        <h3 class="glitch-text" style="font-size: 1rem;">NUEVA ERA</h3>
+        <p style="font-size: 0.8rem; color: var(--neon-cyan);">DUKI x Myke Towers</p>
+        <a href="https://youtu.be/wgvqiH7iCRo?si=D11glQUSY_0xCAkE" target="_blank" class="btn-neon">
+          <i class="fab fa-youtube"></i> REPRODUCIR VIDEO
+        </a>
+      </div>
+      <div class="col-md-7">
+        <div class="lyrics-box">
+          <h4 style="color: var(--neon-pink); font-size: 0.8rem; text-align: center;">📜 LETRA: NUEVA ERA</h4>
+          <p style="white-space: pre-line;">
+          Es el Duko, you know
+          El Duko con el Asan, el Asan con el Yesan
+          El Yesan con el Duko
+          Ya supiste, mami
+          La firma pa los cheques, los cheques pa mí porque yo los gané
+          Un depto. en Miami, una casa pa mamá, el resto lo gasté
+          Esperaban que me caiga, no querían que ganara, pero nunca bajé
+          Querían cerrar el contrato y tener su ganancia y se la dupliqué
+          El beat lo deshago, lo dejo en partículas
+          Tiro pa atrás, como las cutículas
+          Al lado de mi vida cualquiera es ridícula
+          Me voy pa España, rompí la península
+          Ustedes en el banco, yo soy el titular
+          Foto portada, yo soy el titular
+          Me odio y me amo porque soy un bipolar
+          No digiero mentiras, no tengo vesícula
+          Si quieren trabajo, que me llamen, soy el boss
+          Unos pares ya se fueron, mami, quedaron exposed
+          Del avión para los hoteles y de los hoteles para los shows
+          Unos pares me llaman la voz de una generación
+          Muy buenas sus opiniones, pero nadie las pidió
+          Me merezco más respeto, fui yo quien lo consiguió
+          Ya les había avisado que tenía la bendición
+          Tengo gente que cotiza cuánto vale una oración
+          Vale más que tu show, que tu flow, tu carrera
+          Te llenamos los estadios, mami, eso que toqué afuera
+          Ya no me pueden frenar, el tren del Duko no espera
+          Estamos a la cabeza, parecemos la new era
+          El mejor de mi peso, Mohamed Alí
+          Mi arte no lo entienden, ojos de Dalí
+          Cápsula del tiempo pa subir el ki
+          Mucho entrenamiento, Supersaiyajin
+          VVS, colores en la chain como los ositos Haribos
+          Mil deseos sin Padrinos Mágicos, vuelo el Atlántico, okey
+          En cada grano de mi fe hay fe de mis fanáticos
+          Ahora me dicen leyenda y antes era un lunático
+          Rec, con el micro siempre en rec, pa la musa no existe el horario
+          De mi estado mental tributario, honorario (okey)
+          Sé que el futuro está en mis pies y lo demuestro a diario
+          Alimento mi modo diablo, siempre males necesarios
+          Young Kingz, baby
+          Saludo a todos los fanáticos míos de Argentina
+          Estos cabrones están pendientes al resultado
+          Y en verdad se olvidan del proceso
+          La linda, ah, ey
+          Yo me siento Duko en el quinto escalón
+          Ellos roncan y no me llegan al talón
+          Me veo hijueputa, ¿qué miras, cabrón?
+          Entré a la cabina fumándome un blunt
+          Me suena tu estilo, estoy claro, tú tienes talento, yo no
+          Lo mío es un don, no puedo salir de casa sin condón
+          Sabe que es un trío cuando ando con dos
+          Juro que le pido que bendiga
+          A todos estos envidiosos cuando hablo con Dios
+          Había un huelebicho que andaba roncando
+          No sé qué pasó que me vio y se escondió
+          Ella no es santa, eso es una santita groupie
+          Que por la manada corrió
+          ¿Mandarme a este ritmo a quién se le ocurrió?
+          Cuando estés sonando, tú juegas tu rol
+          Ellos se preguntan cómo es que me sale tan natural
+          Es que pa esto nací
+          Si necesitara, estuviera por ahí pidiendo flow
+          Pero nunca fue así
+          Yo me mantengo humildón
+          Fue que cuando a la tarima subí y me crecí
+          Todas estas putas me quieren usar
+          Y yo de bellaco les digo que sí
+          Los cheques siguen lloviendo
+          Ninguno está rebotando
+          Me paso contando dinero
+          Prendiendo y el humo botando
+          La gente pagando por verme
+          Las ventas se están agotando
+          Myke Towers pegado, ¿desde cuándo?
+          Te duermes y te tiran un trambo
+          Estoy viendo a la cabra en el Inter
+          De estos raperitos yo soy el mister
+          Pero ninguno lo admite
+          Cabrón, es mi lápiz élite
+          Ando ariscao, cualquiera se la puede buscar
+          Es mejor que eviten
+          Con lo que te tranca el tabique
+          Hago que el ticket se multiplique
+          VVS, colores en la chain como los ositos Haribos
+          Mil deseos sin Padrinos Mágicos, vuelo el Atlántico, okey
+          En cada grano de mi fe hay fe de mis fanáticos
+          Ahora me dicen leyenda y antes era un lunático
+          Rec, con el micro siempre en rec, pa la musa no existe el horario
+          De mi estado mental tributario, honorario (okey)
+          Sé que el futuro está en mis pies y lo demuestro a diario
+          Alimento mi modo diablo, siempre males necesarios
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="redes">
+    <h2 class="text-center">📱 TERMINAL_DE_REDES</h2>
+    <div class="d-flex justify-content-center flex-wrap gap-3">
+      <a href="https://www.facebook.com/" class="btn-neon"><i class="fab fa-facebook"></i> Facebook</a>
+      <a href="https://www.instagram.com/" class="btn-neon"><i class="fab fa-instagram"></i> Instagram</a>
+      <a href="https://github.com/" class="btn-neon"><i class="fab fa-github"></i> GitHub</a>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 // HECTOR ALEJANDRO PAREDES RAMOS // <span style="color: var(--neon-pink);">BOLIVIA_SYS</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
